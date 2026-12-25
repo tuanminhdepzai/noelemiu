@@ -70,14 +70,14 @@
             opacity: 0.8;
         }
 
-        /* Upload Control */
+        /* Bottom Hint */
         .upload-wrapper {
             position: absolute;
             bottom: 40px;
             left: 50%;
             transform: translateX(-50%);
             text-align: center;
-            pointer-events: auto;
+            pointer-events: none;
             display: flex;
             flex-direction: column;
             gap: 15px;
@@ -124,10 +124,6 @@
             font-size: 12px;
             letter-spacing: 2px;
             z-index: 20;
-        }
-
-        input[type="file"] {
-            display: none;
         }
 
         /* Loading Screen */
@@ -218,10 +214,6 @@
         <button id="music-toggle" class="btn-glass music-btn" type="button">♪ Play Music</button>
 
         <div class="upload-wrapper">
-            <label class="btn-glass">
-                Upload Memories
-                <input type="file" id="photo-input" accept="image/*" multiple>
-            </label>
             <div class="hint-text">Hold Pinch to View • Open Hand to Scatter • Fist to Transform</div>
         </div>
     </div>
@@ -681,23 +673,6 @@
             snowParticles.push(system);
         }
         initSnow();
-
-        // --- EVENTS ---
-        const fileInput = document.getElementById('photo-input');
-        fileInput.addEventListener('change', (e) => {
-            const files = e.target.files;
-            if (!files.length) return;
-            Array.from(files).forEach(f => {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    new THREE.TextureLoader().load(ev.target.result, (t) => {
-                        t.colorSpace = THREE.SRGBColorSpace;
-                        addPhotoToScene(t);
-                    });
-                };
-                reader.readAsDataURL(f);
-            });
-        });
 
         // --- BACKGROUND MUSIC ---
         const bgMusic = document.getElementById('bg-music');
