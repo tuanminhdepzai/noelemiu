@@ -1,0 +1,9 @@
+{
+  "name": "merry-christmas-tree-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D Christmas Tree with hand-tracking photo frames and background music",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}
